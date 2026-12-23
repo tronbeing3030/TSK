@@ -1,0 +1,160 @@
+body {
+	gap: 20px;
+}
+
+main {
+	width: -webkit-fill-available;
+	height: 90vh;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 20px;
+}
+
+h1 {
+	color: var(--light);
+	font-size: 60px;
+}
+
+ul {
+	width: -webkit-fill-available;
+}
+
+li,
+li .task-frame,
+li .tick-box,
+li .solve,
+li .time-left,
+li .due-date,
+li .urgency,
+li .urgency .bars {
+	width: -webkit-fill-available;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	font-size: 16px;
+}
+
+li {
+	justify-content: space-between;
+	padding: 10px 0;
+	border-bottom: var(--border-line);
+	border-radius: 0;
+}
+
+li:first-child {
+	border-top: var(--border-line);
+}
+
+li p {
+	color: var(--white);
+	font-size: 16px;
+	line-height: 1em;
+	text-align: center;
+}
+
+li .task-frame {
+	width: 25%;
+	justify-content: flex-start;
+	gap: 20px;
+}
+
+li .task-frame .tick-box {
+	justify-content: flex-start;
+	gap: 16px;
+	font-size: 24px;
+}
+
+li .task-frame .tick-box .task-name {
+	color: var(--text);
+	font-size: 24px;
+	text-align: justify;
+}
+
+li .task-frame .tick-box .tickbox {
+	position: relative;
+	min-width: 20px;
+	width: 20px;
+	height: 20px;
+	border: var(--border-line);
+	border-color: var(--text);
+	border-width: 3px;
+	cursor: pointer;
+}
+
+li .task-frame .tick-box .tickbox svg {
+	position: absolute;
+	top: -5px;
+	right: -5px;
+	min-width: 24px;
+	background: none;
+	fill: var(--text);
+}
+
+li .solve {
+	display: none;
+	width: fit-content;
+	padding: 8px 16px;
+	border-radius: 5000em;
+	background: var(--border);
+	line-height: 1;
+	cursor: default;
+}
+
+li .time-left,
+li .due-date {
+	width: fit-content;
+	flex-direction: column;
+}
+
+li .time-left {
+	width: 8%;
+}
+
+li .time-left .due-time {
+	color: var(--text);
+}
+
+li .due-date {
+	width: 10%;
+}
+
+li .due-date .cat {
+	color: var(--primary);
+	text-transform: uppercase;
+}
+
+li .urgency {
+	width: fit-content;
+	flex-direction: column;
+	gap: 8px;
+}
+
+li .urgency .bars {
+	gap: 4px;
+}
+
+li .urgency .bars .bar {
+	width: 60px;
+	height: 6px;
+	background: var(--grey);
+}
+
+li a:hover {
+	opacity: 0.6;
+}
+
+li .edit-btn,
+li .delete-btn {
+	width: auto;
+	padding: 0;
+	background: none;
+}
+
+li .edit-btn:hover,
+li .delete-btn:hover {
+	opacity: 0.6;
+	background: none;
+}

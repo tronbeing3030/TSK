@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<main>
+    <h1>TASKS</h1>
+    <ul id="todo-list"></ul>
+</main>
+
+<div class="popup">
+    <div class="add-dialog" id="add-dialog">
+        <div class="head">
+            <h2 id="form-title">Add task</h2>
+            <svg id="close-add-dialog" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.5859 12L2.79297 4.20706L4.20718 2.79285L12.0001 10.5857L19.793 2.79285L21.2072 4.20706L13.4143 12L21.2072 19.7928L19.793 21.2071L12.0001 13.4142L4.20718 21.2071L2.79297 19.7928L10.5859 12Z"></path></svg>
+        </div>
+
+        <form id="todo-form">
+            <input type="hidden" id="todo-id">
+
+            <div class="input">
+                <label for="tsk">Task name</label>
+                <input id="tsk" type="text" name="task" placeholder="Change light bulbs" required>
+            </div>
+
+            <div class="not-task">
+                <div class="category input">
+                    <label>Category</label>
+                    <div class="category-picker">
+                        <label><input type="radio" name="cat" value="1" checked><span>Work</span></label>
+                        <label><input type="radio" name="cat" value="5"><span>Shopping</span></label>
+                        <label><input type="radio" name="cat" value="2"><span>Personal</span></label>
+                        <label><input type="radio" name="cat" value="6"><span>Learning</span></label>
+                        <label><input type="radio" name="cat" value="3"><span>Health</span></label>
+                        <label><input type="radio" name="cat" value="7"><span>Projects</span></label>
+                        <label><input type="radio" name="cat" value="4"><span>Finance</span></label>
+                        <label><input type="radio" name="cat" value="8"><span>Ideas</span></label>
+                        <label><input type="radio" name="cat" value="9"><span>Misc</span></label>
+                    </div>
+                </div>
+
+                <div class="not-cat">
+                    <div class="eta input">
+                        <label>Completion time (approx.)</label>
+                        <div class="eta-picker">
+                            <div class="eta-ranges">
+                                <div class="eta-range eta-minutes">
+                                    <label><input type="radio" name="eta" value="0"><span>1 to 5</span></label>
+                                    <label><input type="radio" name="eta" value="1"><span>5 to 15</span></label>
+                                    <label><input type="radio" name="eta" value="2"><span>15 to 30</span></label>
+                                    <label><input type="radio" name="eta" value="3"><span>30 to 60</span></label>
+                                </div>
+                                <div class="eta-range eta-hours">
+                                    <label><input type="radio" name="eta" value="0"><span>1 to 3</span></label>
+                                    <label><input type="radio" name="eta" value="1" checked><span>3 to 6</span></label>
+                                    <label><input type="radio" name="eta" value="2"><span>6 to 12</span></label>
+                                    <label><input type="radio" name="eta" value="3"><span>12 to 24</span></label>
+                                </div>
+                                <div class="eta-range eta-days">
+                                    <label><input type="radio" name="eta" value="0"><span>1 to 4</span></label>
+                                    <label><input type="radio" name="eta" value="1"><span>5 to 10</span></label>
+                                    <label><input type="radio" name="eta" value="2"><span>10 to 20</span></label>
+                                    <label><input type="radio" name="eta" value="3"><span>20 to 30</span></label>
+                                </div>
+                            </div>
+
+                            <div class="eta-units">
+                                <label><input type="radio" name="time" value="min"><span>minutes</span></label>
+                                <label><input type="radio" name="time" value="hrs" checked><span>hours</span></label>
+                                <label><input type="radio" name="time" value="days"><span>days</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="prp-cat">
+                        <div class="date input">
+                            <label>Due Date</label>
+                            <div class="date-picker">
+                                <button type="button" id="date-display" aria-label="Choose due date">
+                                    <span>
+                                        <span id="date-text"></span>
+                                        <strong id="time-text"></strong>
+                                    </span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9 1V3H15V1H17V3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H7V1H9ZM20 11H4V19H20V11ZM8 13V15H6V13H8ZM13 13V15H11V13H13ZM18 13V15H16V13H18ZM7 5H4V9H20V5H17V7H15V5H9V7H7V5Z"></path></svg>
+                                </button>
+                                <input type="datetime-local" id="due-date" name="due-date">
+                            </div>
+                        </div>
+
+                        <div class="priority input">
+                            <label>Priority</label>
+                            <div class="priority-picker">
+                                <label><input type="radio" name="prp" value="1"><span>Low</span></label>
+                                <label><input type="radio" name="prp" value="2" checked><span>Medium</span></label>
+                                <label><input type="radio" name="prp" value="3"><span>High</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="todo-submit">Add</button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/todos.js') }}"></script>
+{% endblock %}

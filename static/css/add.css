@@ -1,0 +1,287 @@
+.popup {
+	position: absolute;
+	width: -webkit-fill-available;
+	height: -webkit-fill-available;
+	display: none;
+	background: #11111166;
+	backdrop-filter: blur(5px);
+}
+
+.add-dialog {
+	width: -webkit-fill-available;
+	max-width: 800px;
+	height: fit-content;
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+	box-shadow: 0 0 5px 2px #22222240;
+	background: var(--black);
+}
+
+.add-dialog[open] {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+h2 {
+	font-size: 60px;
+	text-transform: uppercase;
+}
+
+.head {
+	width: -webkit-fill-available;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+#close-add-dialog {
+	cursor: pointer;
+	color: var(--text);
+}
+
+#close-add-dialog:hover {
+	opacity: 0.7;
+}
+
+form {
+	width: -webkit-fill-available;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+}
+
+.not-task,
+.not-cat,
+.prp-cat {
+	width: -webkit-fill-available;
+	display: flex;
+	align-items: flex-start;
+	gap: 20px;
+}
+
+.not-cat {
+	flex-direction: column;
+}
+
+.prp-cat {
+	gap: 4px;
+}
+
+.category-picker {
+	width: -webkit-fill-available;
+	display: flex;
+	justify-content: flex-start;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.category-picker legend {
+	padding: 0 6px;
+}
+
+.category-picker label {
+	display: flex;
+}
+
+.category-picker input {
+	display: none;
+	position: absolute;
+	opacity: 0;
+}
+
+.category-picker span {
+	display: flex;
+	border: 2px solid var(--white);
+	border-radius: var(--border-radius);
+	border-width: 1px;
+	color: var(--white);
+	padding: 6px 12px;
+	text-transform: uppercase;
+	font-size: 16px;
+}
+
+.category-picker input:checked + span {
+	/* border-color: {{ cat_color[cat[]] }};
+	color: {{ cat_color[cat[]] }}; */
+	border-color: var(--text);
+}
+
+.category-picker span:hover {
+	cursor: pointer;
+	border-color: var(--text);
+}
+
+.eta-picker {
+	width: -webkit-fill-available;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.eta-ranges {
+	width: -webkit-fill-available;
+}
+
+.eta-range {
+	display: none;
+	width: -webkit-fill-available;
+	gap: 4px;
+}
+
+.eta-picker:has(input[name="time"][value="min"]:checked) .eta-minutes,
+.eta-picker:has(input[name="time"][value="hrs"]:checked) .eta-hours,
+.eta-picker:has(input[name="time"][value="days"]:checked) .eta-days {
+	display: flex;
+}
+
+.eta-range label {
+	display: flex;
+	width: -webkit-fill-available;
+}
+
+.eta-range input,
+.eta-units input {
+	display: none;
+}
+
+.eta-range span {
+	width: -webkit-fill-available;
+	display: flex;
+	padding: 4px;
+	background-color: var(--border);
+	color: var(--white);
+	font-size: 16px;
+}
+
+.eta-range input:checked + span {
+	background: var(--border);
+	color: var(--text);
+}
+
+.eta-units {
+	width: -webkit-fill-available;
+	display: flex;
+	justify-content: space-between;
+}
+
+.eta-units span {
+	width: -webkit-fill-available;
+	display: flex;
+	font-size: 16px;
+	color: var(--white);
+}
+
+.eta-units input:checked + span {
+	color: var(--text);
+	text-decoration: underline 1px;
+	text-underline-offset: 2px;
+}
+
+.eta-range span:hover,
+.eta-units span:hover {
+	cursor: pointer;
+	color: var(--text);
+}
+
+.date {
+	height: -webkit-fill-available;
+}
+
+.date-picker {
+	position: relative;
+	width: -webkit-fill-available;
+}
+
+.date-picker input {
+	position: absolute;
+	inset: 0;
+	/* display: none; */
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+#date-display {
+	width: -webkit-fill-available;
+	height: -webkit-fill-available;
+	display: flex;
+	justify-content: space-between;
+	border-top: var(--border-line);
+	border-bottom: var(--border-line);
+	background: none;
+	border-radius: 0;
+	text-align: left;
+}
+
+#date-display > span {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+}
+
+#date-display #date-text {
+	font-size: 16px;
+	color: var(--white);
+}
+
+#date-display strong {
+	font-size: 16px;
+}
+
+#date-display svg {
+	width: 38px;
+	height: 38px;
+	min-width: 38px;
+	color: var(--white);
+}
+
+#date-display:hover,
+#date-display:focus-visible {
+	color: var(--text);
+}
+
+.priority-picker {
+	width: -webkit-fill-available;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.priority-picker label {
+	width: -webkit-fill-available;
+	display: flex;
+}
+
+.priority-picker input {
+	display: none;
+	position: absolute;
+	opacity: 0;
+}
+
+.priority-picker span {
+	width: -webkit-fill-available;
+	display: flex;
+	justify-content: flex-start;
+	font-size: 16px;
+	color: var(--white);
+	text-transform: uppercase;
+	border-radius: 0;
+}
+
+.priority-picker input:checked + span {
+	background: var(--border);
+	color: var(--text);
+	padding: 4px 0;
+}
+
+.priority-picker input:checked + span:hover {
+	cursor: default;
+}
+
+.priority-picker span:hover {
+	cursor: pointer;
+	color: var(--text);
+}
