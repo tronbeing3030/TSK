@@ -59,7 +59,6 @@ form {
 .prp-cat {
 	width: -webkit-fill-available;
 	display: flex;
-	flex-wrap: wrap;
 	align-items: flex-start;
 	gap: 20px;
 }
@@ -287,4 +286,12 @@ form {
 .priority-picker span:hover {
 	cursor: pointer;
 	color: var(--text);
+}
+
+@media (max-width: 800px) {
+	.not-task,
+	.not-cat,
+	.prp-cat {
+		flex-wrap: wrap;
+	}
 }
