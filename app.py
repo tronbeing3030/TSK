@@ -1,10 +1,6 @@
 from flask import Flask, jsonify, render_template, request
 
-todos = [
-    {'id': 1, 'Task': 'Finish report', 'Category': 'Work', 'Priority': 'High', 'Due Date': '2027-01-25T21:21', 'Eta': [(5, 15), 'min'], 'Checked': False},
-    {'id': 2, 'Task': 'Buy new shirt', 'Category': 'Shopping', 'Priority': 'Low', 'Due Date': '2027-02-01T03:45', 'Eta': [(1, 4), 'days'], 'Checked': False},
-    {'id': 3, 'Task': 'Drink water', 'Category': 'Health', 'Priority': 'Medium', 'Due Date': '2027-01-01T06:50', 'Eta': [(1, 5), 'min'], 'Checked': False}
-]
+todos = []
 
 category = ['Work', 'Personal', 'Health', 'Finance', 'Shopping', 'Learning', 'Projects', 'Ideas', 'Misc']
 priority = ['Low', 'Medium', 'High']

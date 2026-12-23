@@ -22,6 +22,7 @@ ul {
 }
 
 li,
+li .task,
 li .task-frame,
 li .tick-box,
 li .solve,
@@ -42,6 +43,10 @@ li {
 	padding: 10px 0;
 	border-bottom: var(--border-line);
 	border-radius: 0;
+}
+
+li .task {
+	justify-content: space-between;
 }
 
 li:first-child {
@@ -157,4 +162,82 @@ li .edit-btn:hover,
 li .delete-btn:hover {
 	opacity: 0.6;
 	background: none;
+}
+
+li .dates {
+	width: -webkit-fill-available;
+	display: none;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+li .out-urgency {
+	display: none;
+}
+
+li .actions {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+@media (max-width: 800px) {
+	li {
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	li .time-left,
+	li .due-date,
+	li .out-urgency,
+	li .urgency .bars .bar {
+		width: -webkit-fill-available;
+	}
+
+	li .task-frame .tick-box .tickbox {
+		min-width: 16px;
+		max-width: 16px;
+		height: 16px;
+	}
+
+	li .urgency {
+		display: none;
+	}
+
+	li .urgency p {
+		width: -webkit-fill-available;
+		text-align: justify;
+		color: var(--text);
+	}
+
+	li .task-frame {
+		width: 80%;
+		gap: 16px;
+	}
+
+	li .task-frame .tick-box .task-name {
+		font-size: 20px;
+	}
+
+	li .out-urgency {
+		display: flex;
+	}
+}
+
+@media (max-width: 450px) {
+	li .urgency p,
+	li .time-left,
+	li .due-date {
+		display: none;
+	}
+
+	li .dates {
+		display: flex;
+	}
+
+	li p {
+		color: var(--text);
+	}
 }

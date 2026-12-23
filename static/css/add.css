@@ -12,6 +12,7 @@
 	max-width: 800px;
 	height: fit-content;
 	display: flex;
+	flex-wrap: wrap;
 	flex-direction: column;
 	padding: 20px;
 	box-shadow: 0 0 5px 2px #22222240;
@@ -20,6 +21,7 @@
 
 .add-dialog[open] {
 	display: flex;
+	flex-wrap: wrap;
 	flex-direction: column;
 	gap: 20px;
 }
@@ -57,6 +59,7 @@ form {
 .prp-cat {
 	width: -webkit-fill-available;
 	display: flex;
+	flex-wrap: wrap;
 	align-items: flex-start;
 	gap: 20px;
 }

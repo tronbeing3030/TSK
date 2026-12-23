@@ -144,7 +144,9 @@ function renderTodos(todos) {
             : readableDate(todo["Due Date"]);
 
         item.innerHTML = `
-            <div class="task-frame">
+            
+    <div class="task">
+    <div class="task-frame">
                 <div class="tick-box">
                     <div class="tickbox" role="checkbox" aria-checked="${todo.Checked}" tabindex="0">
                         ${todo.Checked ? checkIcon() : ""}
@@ -176,6 +178,7 @@ function renderTodos(todos) {
                     ${urgencyBars(urgencyValue ?? 0)}
                 </div>
             </div>
+            <div class="actions">
             <button type="button" class="edit-btn" aria-label="Edit ${escapeHtml(todo.Task)}">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="var(--primary)">
                     <path d="M5 18.89H6.41421L15.7279 9.57627L14.3137 8.16206L5 17.4758V18.89ZM21 20.89H3V16.6473L16.435 3.21231C16.8256 2.82179 17.4587 2.82179 17.8492 3.21231L20.6777 6.04074C21.0682 6.43126 21.0682 7.06443 20.6777 7.45495L9.24264 18.89H21V20.89ZM15.7279 6.74785L17.1421 8.16206L18.5563 6.74785L17.1421 5.33363L15.7279 6.74785Z"></path>
@@ -186,6 +189,26 @@ function renderTodos(todos) {
                     <path d="M10.5859 12L2.79297 4.20706L4.20718 2.79285L12.0001 10.5857L19.793 2.79285L21.2072 4.20706L13.4143 12L21.2072 19.7928L19.793 21.2071L12.0001 13.4142L4.20718 21.2071L2.79297 19.7928L10.5859 12Z"></path>
                 </svg>
             </button>
+            </div>
+            </div>
+            <div class="urgency out-urgency">
+                <p>${
+                    urgencyValue !== undefined
+                        ? `Urgency ${urgencyValue !== 0 ? `${urgencyValue}%` : ""}`
+                        : "Urgency"
+                }</p>
+                <div class="bars">
+                    ${urgencyBars(urgencyValue ?? 0)}
+                </div>
+            </div>
+            <div class="dates">
+                <p class="due-time">${
+                    todo.Checked
+                        ? (remaining ? `${remaining.days} days ${remaining.hours} hrs` : "Task ended")
+                        : `${remaining.days} days ${remaining.hours} hrs`
+                }</p>
+                <p class="cat" style="color: ${todo.Checked ? "var(--white)" : categoryColors[todo.Category]}">${dueDateValue || todo.Category}</p>
+            </div>
         `;
 
         todoList.appendChild(item);
